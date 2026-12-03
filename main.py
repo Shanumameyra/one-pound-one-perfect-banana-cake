@@ -1,19 +1,18 @@
 """One Pound, One Perfect Banana Cake — make.fun entry.
 
-Writes one complete classic banana cake recipe (995 characters, within
-the 1-1000 gate) to /output/entry.txt. The recipe is built on one pound
-each of flour, butter, sugar, eggs and very ripe bananas, every amount
-repeated in grams, with ordered mixing and baking steps (times and
-temperatures, pan, doneness signs), two variation ideas and three
-fail-proof tips covering a moist crumb, an even rise and a banana flavour
-that comes through — plus a short delicious description a first-time
-baker can picture. Deterministic and offline: no input, no network, no
-randomness — the same 995 bytes every run.
+Writes one complete classic banana cake recipe (at most 1000
+characters) to /output/entry.txt. One pound each of flour, butter,
+sugar, eggs and very ripe bananas, every amount repeated in grams,
+with ordered mixing and baking steps (times, temperatures, pan,
+doneness signs), two variation ideas and three fail-proof tips
+covering a moist crumb, an even rise and a banana flavour that
+comes through. Deterministic and offline: no input, no network,
+no randomness — the same bytes every run.
 """
 
 import os
 
-# The entry text: exactly 995 characters, 995 bytes (plain ASCII).
+# The entry text: plain ASCII, 1-1000 characters, no trailing newline.
 TEXT = (
     "ONE POUND, ONE PERFECT BANANA CAKE\n"
     "Golden and caramel-scented, tender crumb, crackled sugar top.\n"
