@@ -1,67 +1,50 @@
-"""One Pound, One Perfect Banana Cake — make.fun entry.
+#!/usr/bin/env python3
+"""One Pound, One Perfect Banana Cake -- make.fun entry program.
 
-Writes one complete classic banana cake recipe (at most 1000
-characters) to /output/entry.txt. One pound each of flour, butter,
-sugar, eggs and very ripe bananas, every amount repeated in grams,
-with ordered mixing and baking steps (times, temperatures, pan,
-doneness signs), two variation ideas and three fail-proof tips
-covering a moist crumb, an even rise and a banana flavour that
-comes through. Deterministic and offline: no input, no network,
-no randomness — the same bytes every run.
+Writes one complete classic banana cake recipe (one pound each of flour,
+butter, sugar, eggs and very ripe bananas, every amount also in grams)
+to /output/entry.txt. Deterministic and offline: the same text is
+produced on every run.
 """
 
 import os
 
-# The entry text: plain ASCII, 1-1000 characters, no trailing newline.
-TEXT = (
-    "ONE POUND, ONE PERFECT BANANA CAKE\n"
-    "Golden and caramel-scented, tender crumb, crackled sugar top.\n"
-    "\n"
-    "YOU NEED: 1 lb (454 g) flour; 1 lb (454 g) soft butter; "
-    "1 lb (454 g) caster sugar; 1 lb (454 g) eggs, 8, beaten; "
-    "1 lb (454 g) very ripe bananas, 4, mashed; 2 tsp baking powder; "
-    "1 tsp vanilla; pinch of salt.\n"
-    "\n"
-    "METHOD\n"
-    "1. Heat oven to 170 C (325 F). Butter and line a 23 cm (9 in) round tin.\n"
-    "2. Beat butter and sugar 5 min until pale and fluffy.\n"
-    "3. Add eggs gradually, then vanilla and banana.\n"
-    "4. Fold in flour, baking powder and salt until just mixed.\n"
-    "5. Bake 60-70 min until a skewer comes out clean. "
-    "Cool 10 min in the tin, then on a rack.\n"
-    "\n"
-    "VARIATIONS\n"
-    "- Chocolate swirl: fold in 100 g dark chocolate chips.\n"
-    "- Spiced walnut: add 1 tsp cinnamon and 100 g chopped walnuts.\n"
-    "\n"
-    "TIPS\n"
-    "- Moist crumb: use black-skinned bananas; underripe fruit bakes dry.\n"
-    "- Even rise: beat butter and sugar the full 5 min; trapped air lifts it.\n"
-    "- Banana flavour: mash bananas until almost liquid; "
-    "riper fruit, louder flavour."
+OUTPUT_PATH = "/output/entry.txt"
+
+# --- Recipe text, part 1: title, oven, ingredients, first method steps ---
+PART1 = (
+    "ONE-POUND BANANA CAKE\n"
+    "Heat oven to 350F (175C). Grease and line a 9x5-in (23x13-cm) loaf pan.\n"
+    "You need 1 lb (454 g) each: plain flour, soft butter, caster sugar, "
+    "eggs (about 5), very ripe bananas (about 4, skins black).\n"
+    "1. Cream butter and sugar 3 minutes until pale and fluffy.\n"
+    "2. Beat in eggs one at a time, then stir in mashed bananas and 1 tsp vanilla.\n"
 )
 
-OUTPUT_PATH = "/output/entry.txt"
-LOCAL_FALLBACK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output", "entry.txt")
+# --- Recipe text, part 2: remaining steps, variations, fail-proof tips ---
+PART2 = (
+    "3. Fold in flour, 1 tsp baking powder, 1/2 tsp salt - stop when no dry streaks show.\n"
+    "4. Pour into the pan and bake 55-65 minutes until a skewer comes out clean.\n"
+    "Cool 10 minutes in the pan, then turn out: golden crust, buttery crumb, deep banana in every bite.\n"
+    "VARIATIONS: (1) Chocolate chip - add 100 g dark chocolate chips. "
+    "(2) Spiced walnut - add 1 tsp cinnamon and 80 g walnuts.\n"
+    "TIPS: (1) Moist crumb - use bananas almost black; underripe fruit dries the cake. "
+    "(2) Even rise - cream fully; keep the oven shut until 45 minutes. "
+    "(3) Banana flavour - mash with a fork, leaving lumps, so banana pockets survive.\n"
+)
 
 
-def main() -> None:
-    """Write the entry text exactly, with no trailing newline."""
-    text = TEXT
-    assert 1 <= len(text) <= 1000, f"entry must be 1-1000 chars, got {len(text)}"
-    assert text.strip(), "entry must not be only whitespace"
-    try:
-        os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
-        path = OUTPUT_PATH
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(text)
-    except OSError:
-        # Local runs without a writable /output (e.g. dev machine): same bytes.
-        os.makedirs(os.path.dirname(LOCAL_FALLBACK), exist_ok=True)
-        path = LOCAL_FALLBACK
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(text)
-    print(f"wrote {len(text)} chars to {path}")
+def build_entry():
+    """Return the full recipe text."""
+    return PART1 + PART2
+
+
+def main():
+    text = build_entry()
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+    print("wrote %s (%d characters)" % (OUTPUT_PATH, len(text)))
 
 
 if __name__ == "__main__":
